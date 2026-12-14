@@ -14,3 +14,18 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+async function main() {
+    
+    const response = await fetch(API + "/posts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: "My post", body: "Hello", userId: 1 }),
+    });
+
+    console.log(response.status);
+
+    const created = await response.json();
+    console.log(created.id);
+    console.log(created.title);
+}
+main();
