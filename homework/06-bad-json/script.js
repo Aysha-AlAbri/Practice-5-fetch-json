@@ -13,3 +13,19 @@
 const texts = ['{"name":"Aisha"}', '{name: "Aisha"}', '[1, 2, 3]'];
 
 // your code
+function isValidJson(text) {
+    try {
+        JSON.parse(text);
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+for (const text of texts) {
+    if (isValidJson(text)) {
+        console.log("Valid");
+    } else {
+        console.log("Invalid");
+    }
+}
