@@ -12,3 +12,24 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+async function getJson(url) {
+    const res = await fetch(url);
+    if (!res.ok) {
+        throw new Error("HTTP error: " + res.status);
+    }
+    return res.json();
+}
+async function main() {
+    try {
+        const res1 = await getJson(API + "/posts/1");
+        console.log("Loaded post " + res1.id);
+
+        const res2 = await getJson(API + "/posts/999999");
+        console.log(res2)
+    }
+    catch (e) {
+        console.log("Error: " + e.message);
+    }
+}
+
+main();
