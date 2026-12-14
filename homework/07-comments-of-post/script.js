@@ -12,3 +12,12 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+async function commentsOfPost() {
+    const response = await fetch(API + "/posts/1/comments");
+    const comments = await response.json();
+
+    console.log(comments.length);
+    console.log(comments[0].email);
+}
+
+commentsOfPost();
